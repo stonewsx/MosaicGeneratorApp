@@ -64,8 +64,10 @@ class MosaicGeneratorApp:
         try:
             self.target_width = int(self.width_entry.get())
             self.target_height = int(self.height_entry.get())
+            if self.target_width <= 0 or self.target_height <= 0:
+                raise ValueError("Dimensions must be positive")
         except ValueError:
-            messagebox.showerror("Error", "Width and Height must be valid integers.")
+            messagebox.showerror("Error", "Width and Height must be positive integers.")
             return
 
         self.progress_label.config(text="Generating mosaic, please wait...")
